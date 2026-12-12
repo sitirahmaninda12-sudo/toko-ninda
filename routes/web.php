@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProfileController;
@@ -15,6 +16,13 @@ Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
 Route::get('/produk/{id}', [ProdukController::class, 'show'])
     ->whereNumber('id')
     ->name('produk.show');
+
+// ---------- Keranjang belanja (publik, tanpa login) ----------
+Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+Route::post('/keranjang/tambah/{id}', [KeranjangController::class, 'tambah'])->whereNumber('id')->name('keranjang.tambah');
+Route::patch('/keranjang/{id}', [KeranjangController::class, 'ubah'])->whereNumber('id')->name('keranjang.ubah');
+Route::delete('/keranjang/{id}', [KeranjangController::class, 'hapus'])->whereNumber('id')->name('keranjang.hapus');
+Route::delete('/keranjang', [KeranjangController::class, 'kosongkan'])->name('keranjang.kosongkan');
 
 // ---------- Halaman admin: wajib login DAN role admin ----------
 Route::middleware(['auth', 'admin'])->group(function () {
@@ -30,8 +38,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 // ---------- Bawaan Breeze ----------
-// Setelah login, Breeze mengarah ke route 'dashboard':
-// admin -> dashboard admin, customer -> beranda
 Route::get('/dashboard', function () {
     return auth()->user()->role === 'admin'
         ? redirect()->route('admin.dashboard')

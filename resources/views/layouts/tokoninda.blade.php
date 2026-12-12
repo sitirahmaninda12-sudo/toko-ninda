@@ -155,6 +155,26 @@
         .stat.blue { background: linear-gradient(135deg, var(--blue-200), var(--blue-100)); }
         .stat.blue h2 { color: var(--blue-600); }
 
+        /* Keranjang */
+        input[type=number].qty { width: 80px; display: inline-block; padding: 6px 8px; }
+        .row-product { display: flex; align-items: center; gap: 12px; }
+        .order-box { margin-top: 20px; }
+        .order-box textarea { min-height: 170px; background: var(--blue-50); }
+        .cart-summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+        .cart-total { font-size: 1.6rem; font-weight: 800; color: var(--pink-600); }
+
+        /* Pencarian & pagination */
+        .filter input[type=text] { width: auto; flex: 1; min-width: 200px; }
+        .pager-wrap { margin-top: 18px; }
+        .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+        .pager a, .pager span {
+            padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: .92rem;
+            text-decoration: none; border: 1px solid var(--blue-200); background: #fff; color: var(--blue-600);
+        }
+        .pager a:hover { background: var(--blue-100); }
+        .pager .current { background: var(--pink-600); border-color: var(--pink-600); color: #fff; }
+        .pager .disabled { color: var(--muted); background: var(--blue-50); }
+
         footer { text-align: center; padding: 18px; color: var(--muted); font-size: .9rem; background: linear-gradient(90deg, var(--pink-100), var(--blue-100)); }
     </style>
 </head>
@@ -167,16 +187,20 @@
                 <a href="{{ route('produk.index') }}" class="{{ request()->routeIs('produk.*') ? 'active' : '' }}">Produk</a>
                 <a href="{{ route('tentang') }}" class="{{ request()->routeIs('tentang') ? 'active' : '' }}">Tentang</a>
 
+                @php $jumlahKeranjang = collect(session('keranjang', []))->sum(); @endphp
+                <a href="{{ route('keranjang.index') }}" class="{{ request()->routeIs('keranjang.*') ? 'active' : '' }}">
+                    Keranjang
+                    @if ($jumlahKeranjang > 0)
+                        <span class="badge badge-pink">{{ $jumlahKeranjang }}</span>
+                    @endif
+                </a>
+
                 @auth
                     @if (auth()->user()->role === 'admin')
                         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Dashboard</a>
                         <a href="{{ route('kategori.index') }}" class="{{ request()->routeIs('kategori.*') ? 'active' : '' }}">Kategori</a>
                     @endif
-                     <a href="{{ route('profile.edit') }}"
-                        class="text-gray-600 hover:text-pink-600 hover:underline"
-                        title="Buka profil saya">
-                         Halo, {{ auth()->user()->name }}
-                    </a>
+                    <span class="who">Halo, {{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="linklike">Keluar</button>

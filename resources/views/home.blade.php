@@ -26,6 +26,14 @@
                     <h4>{{ $p->nama }}</h4>
                     <span class="price">Rp {{ number_format($p->harga, 0, ',', '.') }}</span>
                     <a class="btn btn-soft btn-sm" href="{{ route('produk.show', $p->id) }}">Lihat Detail</a>
+                    @if ($p->stok > 0)
+                        <form action="{{ route('keranjang.tambah', $p->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-sm" style="width:100%;">+ Keranjang</button>
+                        </form>
+                    @else
+                        <span class="badge badge-pink">Stok habis</span>
+                    @endif
                 </div>
             </article>
         @empty

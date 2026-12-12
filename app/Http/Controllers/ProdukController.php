@@ -34,9 +34,11 @@ class ProdukController extends Controller
         $kategoris = Kategori::orderBy('nama')->get();
 
         $produks = Produk::with('kategori')
+            ->when($request->filled('q'), fn ($q) => $q->where('nama', 'like', '%'.$request->q.'%'))
             ->when($request->filled('kategori'), fn ($q) => $q->where('kategori_id', $request->kategori))
             ->orderBy('id')
-            ->get();
+            ->paginate(6)
+            ->withQueryString();
 
         return view('produk.index', compact('produks', 'kategoris'));
     }
