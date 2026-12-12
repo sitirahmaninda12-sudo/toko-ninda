@@ -24,11 +24,11 @@ return [
     'pembayaran' => [
         'transfer' => [
             'label' => 'Transfer Bank',
-            'keterangan' => "Bank BNI\nNo. Rekening: 0000-00-000000-00-0\na.n. NAMA PEMILIK REKENING\nKirim bukti transfer lewat chat setelah membayar.",
+            'keterangan' => "Bank BNI\nNo. Rekening 1924113860\na.n. Siti Rahma Ninda\nKirim bukti transfer lewat chat setelah membayar.",
         ],
         'ewallet' => [
-            'label' => 'E-Wallet (DANA / OVO / GoPay)',
-            'keterangan' => "Nomor: 08xxxxxxxxxx\na.n. NAMA PEMILIK\nKirim bukti pembayaran lewat chat.",
+            'label' => 'E-Wallet (GoPay)',
+            'keterangan' => "Nomor: 089687930701\na.n. Siti Rahma Ninda\nKirim bukti pembayaran lewat chat.",
         ],
         'cod' => [
             'label' => 'Bayar di tempat (COD)',
