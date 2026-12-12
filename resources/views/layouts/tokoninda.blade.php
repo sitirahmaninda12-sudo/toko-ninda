@@ -172,7 +172,11 @@
                         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Dashboard</a>
                         <a href="{{ route('kategori.index') }}" class="{{ request()->routeIs('kategori.*') ? 'active' : '' }}">Kategori</a>
                     @endif
-                    <span class="who">Halo, {{ auth()->user()->name }}</span>
+                     <a href="{{ route('profile.edit') }}"
+                        class="text-gray-600 hover:text-pink-600 hover:underline"
+                        title="Buka profil saya">
+                         Halo, {{ auth()->user()->name }}
+                    </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="linklike">Keluar</button>
