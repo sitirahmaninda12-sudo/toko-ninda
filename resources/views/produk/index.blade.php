@@ -93,6 +93,6 @@
     </div>
 
     <div class="pager-wrap">
-        {{ $produks->links('vendor.pagination.tokokita') }}
+       {{ $produks->links('vendor.pagination.tokoninda') }}
     </div>
 @endsection

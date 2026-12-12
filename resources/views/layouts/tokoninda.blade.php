@@ -57,6 +57,10 @@
         .nav .who { font-size: .9rem; color: var(--ink); padding: 0 8px; }
         .nav form { margin: 0; }
 
+        /* Nama pengguna yang bisa diklik */
+        .nav a.who { padding: 8px 14px; text-decoration: underline dotted; text-underline-offset: 4px; }
+        .nav a.who:hover { text-decoration: underline; }
+
         /* Konten */
         main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 28px 20px 40px; }
         .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -199,8 +203,17 @@
                     @if (auth()->user()->role === 'admin')
                         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Dashboard</a>
                         <a href="{{ route('kategori.index') }}" class="{{ request()->routeIs('kategori.*') ? 'active' : '' }}">Kategori</a>
+                        <a href="{{ route('customer.index') }}" class="{{ request()->routeIs('customer.*') ? 'active' : '' }}">Customer</a>
                     @endif
-                    <span class="who">Halo, {{ auth()->user()->name }}</span>
+
+                    {{-- Nama pengguna: bisa diklik, membuka halaman profil --}}
+                    <a href="{{ route('profile.edit') }}"
+                       class="who {{ request()->routeIs('profile.*') ? 'active' : '' }}"
+                       title="Buka profil saya">
+                        Halo, {{ auth()->user()->name }}
+                    </a>
+
+                    {{-- Tombol Keluar (tag form yang sebelumnya hilang) --}}
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="linklike">Keluar</button>

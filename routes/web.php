@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KeranjangController;
@@ -19,9 +20,9 @@ Route::get('/produk/{id}', [ProdukController::class, 'show'])
 
 // ---------- Keranjang belanja (publik, tanpa login) ----------
 Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
-Route::post('/keranjang/tambah/{id}', [KeranjangController::class, 'tambah'])->whereNumber('id')->name('keranjang.tambah');
-Route::patch('/keranjang/{id}', [KeranjangController::class, 'ubah'])->whereNumber('id')->name('keranjang.ubah');
-Route::delete('/keranjang/{id}', [KeranjangController::class, 'hapus'])->whereNumber('id')->name('keranjang.hapus');
+Route::post('/keranjang/tambah/{produk}', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
+Route::patch('/keranjang/{produk}', [KeranjangController::class, 'update'])->name('keranjang.update');
+Route::delete('/keranjang/{produk}', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
 Route::delete('/keranjang', [KeranjangController::class, 'kosongkan'])->name('keranjang.kosongkan');
 
 // ---------- Halaman admin: wajib login DAN role admin ----------
@@ -35,6 +36,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/produk/{id}', [ProdukController::class, 'destroy'])->whereNumber('id')->name('produk.destroy');
 
     Route::resource('kategori', KategoriController::class)->except('show');
+    Route::resource('customer', CustomerController::class);
 });
 
 // ---------- Bawaan Breeze ----------
