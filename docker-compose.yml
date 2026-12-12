@@ -1,0 +1,56 @@
+services:
+  app:
+    build: .
+    container_name: rajutninda_app
+    restart: unless-stopped
+    working_dir: /var/www
+    environment:
+      # Menimpa nilai di .env agar terhubung ke container MySQL
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: db_tokoninda
+      DB_USERNAME: root
+      DB_PASSWORD: Root
+    volumes:
+      - ./:/var/www
+    networks:
+      - rajutninda
+    depends_on:
+      - db
+
+  web:
+    image: nginx:alpine
+    container_name: rajutninda_web
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - rajutninda
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: rajutninda_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: db_tokokita
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      # 3307 di komputer Anda, supaya tidak bentrok dengan MySQL Herd di 3306
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - rajutninda
+
+networks:
+  rajutninda:
+    driver: bridge
+
+volumes:
+  dbdata:
